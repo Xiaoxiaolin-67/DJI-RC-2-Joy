@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v0.1.2 修复：DJI SDK 自带的 app_name 翻译（DJI Pilot 2 / DJI GO 4）会覆盖应用名，这里改回 DJIRC2JoySender -->
+    <string name="app_name">DJIRC2JoySender</string>
+</resources>

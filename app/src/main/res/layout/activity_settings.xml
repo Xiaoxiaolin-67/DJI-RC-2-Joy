@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0E13"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="设置"
+            android:textColor="#E8EDF5"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:text="改动立即保存；主界面和「测试通信」页共用这一份设置"
+            android:textColor="#6F7B8C"
+            android:textSize="11sp" />
+
+        <!-- ================= 外观：主题 / 语言（v0.1.4 新增） ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="外观（主题 · 语言）"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPickLang"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#26313F"
+            android:text="语言 / Language"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnPickTheme"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#26313F"
+            android:text="主题（黑白系列，点选即时生效）"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="首次选择主题后主题会锁定；以后要修改主题，需要先在灵动岛输入激活码（兑换码）激活后才能改。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <!-- ================= GitHub 开源 / 下载页（v0.1.4 新增） ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="GitHub 开源仓库"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnGithubRepo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#26313F"
+            android:text="GitHub 开源仓库"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnGithubReleases"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#26313F"
+            android:text="GitHub 下载页（Releases）"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvGithubHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="GitHub 开源地址还没填：把 AppLinks.GITHUB_USER 改成你的 GitHub 用户名后重新编译。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <!-- ================= 高级功能（VIP，v0.1.4 新增） ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="高级功能（VIP）"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvVipState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="状态：未激活（普通用户）"
+            android:textColor="#FFC24D"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnPro"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#26313F"
+            android:text="打开高级功能中心（VIP 激活码 / 参数 / 方案 / 预设）"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="基础功能永久免费。激活高级会员后可使用：高级主题（经典黑 / 纯白 / 墨白 3 套基础主题免费，其余 9 套 VIP 专属）、摇杆死区 / 灵敏度 / 曲线 / X 轴反向、摇杆大小与透明度、波轮灵敏度与反向、按键震动反馈、UDP / WiFi 发送频率、3 个配置方案、模拟器专属预设。高级激活码与灵动岛兑换码不同。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="摇杆"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swInvertY"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="Y 轴反向（模拟器里上下相反时打开）"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="打开后：主界面和测试通信页发出的摇杆数据 Y 轴（上下）自动取反，X 轴（左右）不变。主界面那个「Y 轴反向」勾选和这里是同一个开关。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="输出信号"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="选择虚拟摇杆 / 按键信号从哪里输出：UDP 数据包 / 手柄输出（蓝牙 HID）/ WiFi（TCP 长连接）"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgOutputMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbOutUdp"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="UDP（数据包发给电脑脚本）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbOutHid"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="手柄输出（蓝牙 HID 直接当手柄）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbOutWifi"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="WiFi（TCP，通过 WiFi 连电脑接收端）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvOutHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text=""
+            android:textColor="#7C8A9C"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="CNS 键（飞行模式 C / N / S）"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="选择 CNS 键在测试页里的形态：合并单键 / 分开三键 / 滑条"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgCnsMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbCnsSingle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="合并单键（一个 CNS 键）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbCnsSplit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="分开三键（C / N / S 三个按键）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbCnsSlider"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:buttonTint="#4DA3FF"
+                android:text="滑条（C — N — S 三档，靠近自动吸附）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvModeHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text=""
+            android:textColor="#7C8A9C"
+            android:textSize="12sp" />
+
+        <com.example.djirc2joysender.CnsSliderView
+            android:id="@+id/cnsPreview"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:layout_marginTop="10dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvGear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:text="当前档位：N"
+            android:textColor="#57D9A3"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- ================= 灵动岛（仿苹果灵动岛，v0.1.2 新增） ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:text="灵动岛（仿苹果灵动岛）"
+            android:textColor="#E8EDF5"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="开启后在屏幕最上方显示灵动岛浮窗（切到后台也在）；开启 / 关闭监听、开始 / 停止发送时会展开提示。需先用兑换码激活（兑换码有效期分 5 种：永久 / 一年 / 一个月 / 一周 / 一天）。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvIslandState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="状态：未激活（请先输入兑换码）"
+            android:textColor="#FFC24D"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swIsland"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="开启灵动岛（需先输入兑换码激活）"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:text="灵动岛样式（激活后可选）"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgIslandStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbIslandSolid"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="纯色黑色"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbIslandGlass"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="玻璃"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
+            android:text="灵动岛显示模式（v0.1.2 新增）"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgIslandMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbIslandSimple"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="简洁（展开文字提示 + 彩色小点）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+
+            <RadioButton
+                android:id="@+id/rbIslandDetail"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="详细（点灵动岛展开，可直接开关 监听 / 发送 / 测试）"
+                android:textColor="#D5E0EE"
+                android:textSize="15sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="小点颜色：绿 = 监听开启，蓝 = 开始发送，橙 = 测试发送；灰色 = 关闭。全部关闭时灵动岛只显示一条纯黑胶囊，不显示小点。"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnDone"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#22C55E"
+            android:text="完成，返回首页"
+            android:textColor="#04210F"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

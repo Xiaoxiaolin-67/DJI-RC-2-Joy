@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#0A0E13"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swTestInvertY"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Y 轴反向（上下相反时打开，主界面同步生效）"
+            android:textColor="#D5E0EE"
+            android:textSize="14sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swAcro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="穿越机模式 / DJI FPV M 档手动档（左摇杆 Y 轴锁定不回中）"
+            android:textColor="#D5E0EE"
+            android:textSize="14sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/swPhysicsStick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="更真实的物理 RC2 摇杆（松手后像真实 RC2 一样回弹回中）"
+            android:textColor="#D5E0EE"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:text="CNS 键设置（飞行模式 C / N / S）"
+            android:textColor="#E8EDF5"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgTestCnsMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbTestCnsSingle"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="合并单键（一个 CNS 键）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbTestCnsSplit"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="分开三键（C / N / S 三个按键）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbTestCnsSlider"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="滑条（C — N — S 三档，靠近自动吸附）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvTestCnsHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:text=""
+            android:textColor="#7C8A9C"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:text="输出信号（UDP / 手柄输出 / WiFi）"
+            android:textColor="#E8EDF5"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/rgTestOutputMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbTestOutUdp"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="UDP（数据包发给电脑脚本）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbTestOutHid"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="手柄输出（蓝牙 HID 直接当手柄）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbTestOutWifi"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:buttonTint="#4DA3FF"
+                android:text="WiFi（TCP，通过 WiFi 连电脑接收端）"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvTestOutHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="2dp"
+            android:textColor="#7C8A9C"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

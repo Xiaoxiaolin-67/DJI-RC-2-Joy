@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- 高级功能（VIP）：按键震动反馈 -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- 灵动岛：在屏幕最上方显示浮窗（悬浮窗权限） -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <!-- 手柄输出（蓝牙 HID）：Android 12+ 需要 BLUETOOTH_CONNECT，旧版本用 BLUETOOTH -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30"/>
+
+    <application
+        android:name=".Rc2App"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/rc2"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/rc2"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DJIRC2JoySender">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 测试通信页：进入自动横屏全屏，退出恢复原方向 -->
+        <activity
+            android:name=".TestCommActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:theme="@style/Theme.DJIRC2JoySender" />
+
+        <!-- 主页最下面「设置」入口打开的独立设置页（CNS 键设置），退出即回首页 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DJIRC2JoySender" />
+    </application>
+
+</manifest>

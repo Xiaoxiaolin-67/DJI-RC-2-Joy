@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0E13"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="2dp"
+            android:text="大疆 RC2 摇杆 → 电脑虚拟手柄"
+            android:textColor="#E8EDF5"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="6dp"
+            android:text="v0.1.4　设置 · 通信测试 / 手动测试 / 手柄测试 · 一键内八 · 灵动岛 · 下载最新版 · 更新日志 · 监听开关 · 映射设置 · 波轮 · C1 / C2 · 拍照 · 录像 · 返航"
+            android:textColor="#6F7B8C"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="电脑 IP（同一 WiFi 下的局域网地址）"
+            android:textColor="#93A1B4"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etIp"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="3"
+                android:background="#141C27"
+                android:hint="192.168.1.151"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="10dp"
+                android:paddingEnd="8dp"
+                android:singleLine="true"
+                android:textColor="#E8EDF5"
+                android:textColorHint="#54606F"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="#141C27"
+                android:hint="8080"
+                android:inputType="number"
+                android:maxLines="1"
+                android:paddingStart="10dp"
+                android:paddingEnd="6dp"
+                android:singleLine="true"
+                android:textColor="#E8EDF5"
+                android:textColorHint="#54606F"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="10dp">
+
+            <Button
+                android:id="@+id/btnToggle"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1F6FEB"
+                android:text="开始发送到电脑"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btnTest"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#26313F"
+                android:text="发送测试包"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp">
+
+            <Button
+                android:id="@+id/btnListen"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:backgroundTint="#1F6FEB"
+                android:text="启用监听"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnMapping"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:backgroundTint="#26313F"
+                android:text="映射设置"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 一键内八：仅 DJI FPV 虚拟飞行用（点一下自动打内八，约 1.2 秒后自动松手） -->
+        <Button
+            android:id="@+id/btnCsc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#B45309"
+            android:text="一键内八（仅 DJI FPV 虚拟飞行使用）"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="请按 …"
+            android:textColor="#FFC24D"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <CheckBox
+            android:id="@+id/cbInvertY"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Y 轴反向（模拟器里上下相反时勾选）"
+            android:textColor="#B9C6D8"
+            android:textSize="13sp" />
+
+        <CheckBox
+            android:id="@+id/cbMouse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="鼠标模式（备用：摇杆被识别成指针时用）"
+            android:textColor="#B9C6D8"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="未开始发送"
+            android:textColor="#63D08B"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDevice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="正在检测输入设备..."
+            android:textColor="#8FA0B8"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvValues"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:paddingTop="8dp"
+            android:text="X +0.00   Y +0.00   RX +0.00   RY +0.00"
+            android:textColor="#C9D5E5"
+            android:textSize="14sp" />
+
+        <!-- ================= 摇杆 / 波轮 可视化 ================= -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="10dp">
+
+            <com.example.djirc2joysender.StickView
+                android:id="@+id/stickLeft"
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1" />
+
+            <com.example.djirc2joysender.StickView
+                android:id="@+id/stickRight"
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="6dp">
+
+            <com.example.djirc2joysender.StickView
+                android:id="@+id/wheelLeft"
+                android:layout_width="0dp"
+                android:layout_height="78dp"
+                android:layout_weight="1" />
+
+            <com.example.djirc2joysender.StickView
+                android:id="@+id/wheelRight"
+                android:layout_width="0dp"
+                android:layout_height="78dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:text="点「映射设置」选择要识别的摇杆 / 波轮（推到底）；第一次拨波轮会自动绑定波轮轴"
+            android:textColor="#5E6B7C"
+            android:textSize="10sp" />
+
+        <!-- ================= 按键检测 ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:text="按键检测（点「映射设置」→ 选「按键 C1」这类条目 → 按一下实体键）"
+            android:textColor="#93A1B4"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp">
+
+            <TextView
+                android:id="@+id/btnKeyC1"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="C1"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnKeyC2"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="C2"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnKeyShotHalf"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="半按拍照"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnKeyShotFull"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="全按拍照"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="6dp">
+
+            <TextView
+                android:id="@+id/btnKeyRecord"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="录像"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnKeyRth"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="返航"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnKeyCns"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="CNS"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="灰色 = 未绑定；白色 = 已绑定；按下变绿。按键会一起发到电脑的 vJoy 上。"
+            android:textColor="#5E6B7C"
+            android:textSize="11sp" />
+
+        <!-- ================= 测试通信入口 ================= -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:text="虚拟摇杆测试（横屏，只发虚拟数据，不读实体摇杆）"
+            android:textColor="#93A1B4"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="8dp">
+
+            <Button
+                android:id="@+id/btnTestComm"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:backgroundTint="#22C55E"
+                android:maxLines="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="通信测试 / 手动测试 / 手柄测试"
+                android:textColor="#04210F"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnChangelog"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="0.6"
+                android:backgroundTint="#26313F"
+                android:text="更新日志"
+                android:textColor="#D5E0EE"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- 下载最新版：点开原生弹窗「选择下载源」 -->
+        <Button
+            android:id="@+id/btnDownload"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#26313F"
+            android:text="下载最新版"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:paddingTop="12dp"
+            android:text=""
+            android:textColor="#6E7B8C"
+            android:textSize="11sp" />
+
+        <!-- 输入兑换码 / 激活码（灵动岛兑换用，v0.1.2 新增） -->
+        <Button
+            android:id="@+id/btnRedeem"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#26313F"
+            android:text="输入兑换码 / 激活码"
+            android:textColor="#D5E0EE"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- ================= 设置入口（主页最下面） ================= -->
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="#26313F"
+            android:text="设置"
+            android:textColor="#D5E0EE"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:paddingBottom="8dp"
+            android:text="点这里进入独立设置页：输出信号（UDP / 手柄输出 / WiFi）、Y 轴反向、CNS 键（合并单键 / 分开三键 / 滑条）、灵动岛（需兑换码激活）"
+            android:textColor="#5E6B7C"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+</ScrollView>
