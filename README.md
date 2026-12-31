@@ -24,7 +24,17 @@
   - 首次启动 / 每次更新后首次启动流程：语言选择 → 激活码 → 主题选择 → 备注 → 更新日志
   - GitHub 开源仓库入口 +「下载最新版」里的「开源项目（开源项目下载）」
   - **高级功能（VIP，需高级激活码，和灵动岛兑换码是两套不同的码）**：摇杆死区 / 灵敏度 / 曲线（线性 / 指数 / S 曲线）/ X 轴反向、摇杆大小与透明度、波轮灵敏度与反向、按键震动反馈、UDP / WiFi 发送频率（20 / 50 / 100 次/秒）、3 个配置方案（保存 / 读取 / 删除）、模拟器专属预设（悟3模拟器 / DJI FPV / 穿越机 / 恢复默认）
-    - VIP 激活码（有效期 5 档，永久有效、可重复使用，按当前时间重新计时）：见 `Vip.kt` 里的 `VIP_CODES`
+    - VIP 激活码（有效期 5 档，永久有效、可重复使用，按当前时间重新计时）：见 [CODES.md](CODES.md) 里的 `VIP_CODES`
+
+## 激活与授权（首次启动 / 兑换码 / VIP 码）
+
+完整码表、有效期、输入入口和免费 / VIP 功能对照见 **[CODES.md](CODES.md)**。摘要：
+
+- **首次启动激活码（每个版本一次）**：`K7Q2M-9XMF4-TB8W3-NZ6HD-PV5RC`
+- **灵动岛兑换码（5 档）**：永久 `P7K4Q-9XMF2-TB8W3-NZ6HD-5RC2V`、一年 `A8M3T-4QXK7-2WN9H-D6PV5-3F8RC`、一个月 `M5R9Q-2XK7W-8N3HD-6PV4F-9TQ2B`、一周 `W8T4Q-3XW9N-6K2HD-5PV7R-2QM8F`、一天 `D2Q7X-9W3TN-4K8HD-6PV5B-7XM3K`
+- **高级功能 VIP 激活码（5 档，与灵动岛码独立、不能混用）**：永久 `VLP9Q-3XMK7-6WT2H-9NZ4D-8RCF2`、一年 `VYP3M-8XQK2-4WT9H-6NZ7D-3RCF5`、一个月 `VMP7Q-4XK9T-2WB6H-8NZ3D-5RCF2`、一周 `VWP9Q-3XMK2-8WT6H-4NZ7D-5RCF2`、一天 `VDP2Q-7XMK4-3WT9H-5NZ8D-2RCF6`
+
+> 注意：本仓库为公开仓库，明文码任何人都能看到；若要保留发放限制，请不要公开 `CODES.md`，改为 Release 附件或私聊发放。
 
 ## 目录结构
 
@@ -35,6 +45,7 @@ app/src/main/java/com/example/djirc2joysender/
 ├── AppTheme.kt            12 套黑白主题 + 整页换色
 ├── AppLang.kt             中 / 英双语 + 字典翻译
 ├── Onboarding.kt          首次启动 / 更新后流程（语言 → 激活码 → 主题 → 备注）
+├── CODES.md               全部激活码 / 兑换码 / VIP 码与输入入口说明
 ├── AppLinks.kt            GitHub 仓库 / Releases 链接（Xiaoxiaolin-67/DJI-RC-2-Joy）
 ├── Vip.kt                 高级功能（VIP）激活码（与灵动岛兑换码分开）
 ├── ProConfig.kt           高级功能参数 / 曲线运算 / 配置方案 / 模拟器预设

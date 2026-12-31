@@ -32,7 +32,8 @@ object AppChangelog {
         6. 新增 GitHub 开源仓库与下载页：「下载最新版 → 选择下载源」第一个入口为「开源项目（开源项目下载）」，设置页直达 GitHub 仓库 / Releases
         7. 新增高级功能（VIP）：高级主题（经典黑 / 纯白 / 墨白 3 套免费，其余 9 套 VIP 专属）、摇杆死区 / 灵敏度 / 曲线（线性 / 指数 / S 曲线）/ X 轴反向、摇杆大小与透明度、波轮灵敏度与反向、按键震动反馈、UDP / WiFi 发送频率（20 / 50 / 100 次/秒）、3 个配置方案保存 / 读取 / 删除、模拟器专属预设（悟3模拟器 / DJI FPV / 穿越机 / 恢复默认）
         8. 新增高级激活码（与灵动岛兑换码不同，不能混用）：永久 / 一年 / 一个月 / 一周 / 一天 五档，在「设置 → 高级功能」或首页「输入兑换码 / 激活码」里输入
-        9. 修复已知问题
+        9. 补丁修复（版本号仍为 v0.1.4）：恢复原来的 40007 读取方式（每 1 秒 13 号轮询，不再因握手判定导致「已连接又断开（无响应）、PUSH 0 帧 / OSD 0 帧」），摇杆、按键、波轮检测全部保留
+        10. 修复已知问题
     """.trimIndent()
 
     val TEXT_EN: String = """
@@ -44,7 +45,8 @@ object AppChangelog {
         6. GitHub repository & download entries: "Download Latest -> Choose a Download Source" lists "Open-source Project (open-source download)" first; Settings links to the GitHub repo / Releases
         7. New VIP advanced features: premium themes (Classic Black / Pure White / Ink White free, the other 9 VIP), stick dead zone / sensitivity / curve (linear / exponential / S-curve) / invert X, stick size & opacity, dial sensitivity & invert, button vibration, UDP / WiFi send rate (20 / 50 / 100 Hz), 3 config profiles (save / load / delete), simulator presets (W3 sim / DJI FPV / Acro / Reset)
         8. New VIP activation codes (different from Dynamic Island redeem codes): lifetime / 1 year / 1 month / 1 week / 1 day, entered in Settings -> Advanced Features or Home -> Enter Redeem / Activation Code
-        9. Bug fixes
+        9. Patch fix (version stays v0.1.4): restored the original 40007 reading (13-type poll every 1 s) so sticks, buttons and dials are received again instead of "connected then disconnected, PUSH 0 / OSD 0"
+        10. Bug fixes
     """.trimIndent()
 
     /** 启动时调用：该版本已被勾选「以后不再提示」就不再弹出；升级版本后重新弹 */

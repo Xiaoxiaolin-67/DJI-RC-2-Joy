@@ -14,7 +14,8 @@ android {
         applicationId = "com.example.djirc2joysender"
         minSdk = 30
         targetSdk = 36
-        versionCode = 15
+        // v0.1.4 补丁修复版：版本名仍是 0.1.4，versionCode 16 方便覆盖安装
+        versionCode = 16
         versionName = "0.1.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
